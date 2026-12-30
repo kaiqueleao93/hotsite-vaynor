@@ -256,6 +256,23 @@ fieldset label {
     sans-serif;
   background: #fff;
 }
+/* O Safari pode impor uma largura intrínseca ao seletor de horário. */
+.ponto .lab form,
+.ponto .lab label {
+  min-width: 0;
+}
+.ponto input[type="time"] {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 46px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ponto input[type="time"]::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}
 fieldset {
   border: 0;
   padding: 0;
@@ -406,6 +423,11 @@ output:empty {
   .controls {
     gap: 10px;
     flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .ponto .lab form {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 385px) {
